@@ -1,0 +1,3260 @@
+/* =========================
+   BASIC RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    background: #080b18;
+
+    color: #ffffff;
+
+    font-family: "Poppins", sans-serif;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =========================
+   FLOATING STARS
+========================= */
+
+.stars::before,
+.stars::after {
+
+    content: "✦  ·  ✧    ·    ✦     ·  ✧    ·     ✦";
+
+    position: fixed;
+
+    top: 10%;
+    left: 0;
+
+    width: 200%;
+
+    color: rgba(255, 255, 255, 0.45);
+
+    font-size: 14px;
+
+    letter-spacing: 25px;
+
+    animation: starsMove 25s linear infinite;
+
+    pointer-events: none;
+
+}
+
+
+.stars::after {
+
+    top: 70%;
+
+    animation-duration: 35s;
+
+    opacity: 0.25;
+
+}
+
+
+@keyframes starsMove {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* =========================
+   INTRO SCREEN
+========================= */
+
+.intro-screen {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    position: relative;
+
+}
+
+
+.intro-content {
+
+    max-width: 700px;
+
+    animation: fadeUp 1.5s ease;
+
+}
+
+
+/* Small top text */
+
+.tiny-text {
+
+    color: #d8b56a;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* Hey Nani */
+
+.intro-content h1 {
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(70px, 13vw, 120px);
+
+    font-weight: 600;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* Main paragraph */
+
+.intro-line {
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+    color: #d8d9e3;
+
+}
+
+
+.intro-line span {
+
+    color: #ffffff;
+
+    font-weight: 500;
+
+}
+
+
+/* But */
+
+.wait-line {
+
+    margin-top: 25px;
+
+    color: #d8b56a;
+
+    font-size: 16px;
+
+}
+
+
+/* I made something */
+
+.intro-content h2 {
+
+    margin-top: 10px;
+
+    font-size: clamp(25px, 5vw, 40px);
+
+    font-weight: 500;
+
+}
+
+
+/* Hyderabad → America */
+
+.distance-line {
+
+    margin-top: 25px;
+
+    color: #aeb1c2;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.start-btn,
+.next-btn {
+
+    margin-top: 40px;
+
+    padding: 17px 30px;
+
+    border: 1px solid rgba(255,255,255,0.3);
+
+    border-radius: 50px;
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: all 0.4s ease;
+
+}
+
+
+.start-btn span {
+
+    margin-left: 12px;
+
+    transition: transform 0.3s ease;
+
+}
+
+
+.start-btn:hover,
+.next-btn:hover {
+
+    background: rgba(255,255,255,0.16);
+
+    transform: translateY(-4px);
+
+}
+
+
+.start-btn:hover span {
+
+    display: inline-block;
+
+    transform: translateX(6px);
+
+}
+
+
+/* Warning */
+
+.warning {
+
+    margin-top: 22px;
+
+    color: #777b91;
+
+    font-size: 11px;
+
+}
+
+
+/* =========================
+   HIDDEN
+========================= */
+
+.hidden {
+
+    display: none;
+
+}
+
+
+/* =========================
+   WELCOME SCREEN
+========================= */
+
+.welcome-screen {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+}
+
+
+.welcome-content {
+
+    max-width: 650px;
+
+    animation: fadeUp 1.2s ease;
+
+}
+
+
+.small-heading {
+
+    color: #d8b56a;
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.welcome-content h1 {
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(55px, 10vw, 90px);
+
+    margin-bottom: 20px;
+
+}
+
+
+.welcome-content p {
+
+    color: #c5c7d3;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+}
+
+
+.welcome-content .tiny-warning {
+
+    margin-top: 15px;
+
+    font-size: 12px;
+
+    color: #777b91;
+
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(35px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+
+    .intro-screen {
+
+        padding: 25px;
+
+    }
+
+
+    .tiny-text {
+
+        font-size: 10px;
+
+        letter-spacing: 1px;
+
+    }
+
+
+    .intro-line {
+
+        font-size: 15px;
+
+    }
+
+
+    .intro-content h2 {
+
+        font-size: 27px;
+
+    }
+
+
+    .distance-line {
+
+        font-size: 13px;
+
+    }
+
+
+    .start-btn,
+    .next-btn {
+
+        padding: 15px 23px;
+
+        font-size: 11px;
+
+    }
+
+}
+
+/* =========================
+   GIFT ROOM
+========================= */
+
+.gift-room {
+
+    min-height: 100vh;
+
+    padding: 70px 25px;
+
+    max-width: 1100px;
+
+    margin: auto;
+
+}
+
+
+/* Header */
+
+.gift-header {
+
+    text-align: center;
+
+    max-width: 700px;
+
+    margin: 0 auto 60px;
+
+    animation: fadeUp 1s ease;
+
+}
+
+
+.gift-header h1 {
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(50px, 9vw, 85px);
+
+    margin-bottom: 15px;
+
+}
+
+
+.gift-header p {
+
+    color: #c5c7d3;
+
+    line-height: 1.7;
+
+}
+
+
+.gift-subtitle {
+
+    color: #d8b56a !important;
+
+    margin-top: 8px;
+
+}
+
+
+/* Gift grid */
+
+.gifts-container {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+
+    max-width: 850px;
+
+    margin: auto;
+
+}
+
+
+/* Individual gift */
+
+.gift-card {
+
+    position: relative;
+
+    padding: 40px 25px;
+
+    min-height: 280px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.045);
+
+    backdrop-filter: blur(10px);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.4s ease,
+        background 0.4s ease,
+        border-color 0.4s ease;
+
+    animation: fadeUp 1s ease;
+
+}
+
+
+.gift-card:hover {
+
+    transform: translateY(-10px) scale(1.02);
+
+    background: rgba(255,255,255,0.08);
+
+    border-color: rgba(216,181,106,0.5);
+
+}
+
+
+/* Gift emoji */
+
+.gift-emoji {
+
+    font-size: 65px;
+
+    margin-bottom: 20px;
+
+    animation: floatingGift 3s ease-in-out infinite;
+
+}
+
+
+@keyframes floatingGift {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-8px);
+
+    }
+
+}
+
+
+/* Gift title */
+
+.gift-card h2 {
+
+    font-family: "Caveat", cursive;
+
+    font-size: 32px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.gift-card p {
+
+    color: #8f92a5;
+
+    font-size: 13px;
+
+}
+
+
+/* Gift button */
+
+.gift-card button {
+
+    margin-top: 22px;
+
+    padding: 10px 22px;
+
+    border-radius: 30px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    background: transparent;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+    transition: 0.3s ease;
+
+}
+
+
+.gift-card:hover button {
+
+    background: rgba(255,255,255,0.1);
+
+}
+
+
+/* Locked gift */
+
+.gift-card.locked {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+
+.gift-card.locked:hover {
+
+    transform: none;
+
+}
+
+
+.gift-card.locked button {
+
+    cursor: not-allowed;
+
+}
+
+
+.lock {
+
+    font-size: 55px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .gift-room {
+
+        padding: 50px 18px;
+
+    }
+
+
+    .gifts-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+
+    }
+
+
+    .gift-card {
+
+        min-height: 250px;
+
+    }
+
+}
+
+/* =========================
+   SURPRISE PAGE
+========================= */
+
+.surprise-page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+}
+
+
+.surprise-content {
+
+    max-width: 650px;
+
+    animation: fadeUp 1s ease;
+
+}
+
+
+.big-emoji {
+
+    font-size: 80px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.surprise-content h1 {
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(50px, 9vw, 80px);
+
+    margin-bottom: 20px;
+
+}
+
+
+.surprise-content p {
+
+    color: #c5c7d3;
+
+    line-height: 1.8;
+
+}
+
+
+.surprise-content h2 {
+
+    margin-top: 30px;
+
+    font-size: 24px;
+
+}
+
+
+.gold-text {
+
+    color: #d8b56a !important;
+
+    margin-top: 20px;
+
+}
+
+/* =========================
+   CERTIFICATE PAGE
+========================= */
+
+.certificate-page {
+
+    min-height: 100vh;
+
+    padding: 50px 20px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+}
+
+
+.certificate-wrapper {
+
+    width: 100%;
+
+    max-width: 850px;
+
+    animation: certificateAppear 1.2s ease;
+
+}
+
+
+@keyframes certificateAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.92) translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1) translateY(0);
+
+    }
+
+}
+
+
+/* Main certificate */
+
+.certificate {
+
+    padding: 10px;
+
+    background: #d8b56a;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.5);
+
+}
+
+
+.certificate-border {
+
+    padding: 12px;
+
+    background: #f7f0df;
+
+}
+
+
+.certificate-content {
+
+    position: relative;
+
+    padding: 50px 45px;
+
+    min-height: 620px;
+
+    border: 2px solid #b38a3c;
+
+    color: #352819;
+
+    overflow: hidden;
+
+}
+
+
+.certificate-content::before {
+
+    content: "✦";
+
+    position: absolute;
+
+    top: 15px;
+
+    left: 20px;
+
+    font-size: 35px;
+
+    color: #b38a3c;
+
+}
+
+
+.certificate-content::after {
+
+    content: "✦";
+
+    position: absolute;
+
+    bottom: 15px;
+
+    right: 20px;
+
+    font-size: 35px;
+
+    color: #b38a3c;
+
+}
+
+
+/* Heading */
+
+.certificate-top {
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    color: #8c682e;
+
+    margin-bottom: 25px;
+
+}
+
+
+.certificate-content h1 {
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(38px, 7vw, 65px);
+
+    letter-spacing: 5px;
+
+    font-weight: 500;
+
+}
+
+
+.certificate-content h2 {
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(17px, 3vw, 25px);
+
+    letter-spacing: 7px;
+
+    font-weight: 400;
+
+    color: #8c682e;
+
+}
+
+
+.certificate-line {
+
+    width: 150px;
+
+    height: 2px;
+
+    background: #b38a3c;
+
+    margin: 25px auto;
+
+}
+
+
+.awarded {
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #75624a;
+
+}
+
+
+.certificate-content h3 {
+
+    margin-top: 10px;
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(55px, 9vw, 85px);
+
+    color: #7c1f2d;
+
+}
+
+
+/* Main description */
+
+.certificate-text {
+
+    max-width: 600px;
+
+    margin: 10px auto 25px;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: #554633;
+
+}
+
+
+/* Achievements */
+
+.achievements {
+
+    max-width: 600px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    text-align: left;
+
+}
+
+
+.achievements div {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 8px 12px;
+
+    font-size: 16px;
+
+}
+
+
+.achievements span {
+
+    font-family: Georgia, serif;
+
+    font-size: 13px;
+
+    color: #554633;
+
+}
+
+
+/* Bottom */
+
+.certificate-bottom {
+
+    margin-top: 35px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+}
+
+
+.signature,
+.validity {
+
+    width: 150px;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.signature-line {
+
+    width: 130px;
+
+    height: 1px;
+
+    background: #766047;
+
+    margin: 0 auto 5px;
+
+}
+
+
+.signature strong {
+
+    font-family: "Caveat", cursive;
+
+    font-size: 30px;
+
+    color: #7c1f2d;
+
+}
+
+
+.signature small {
+
+    font-size: 8px;
+
+    color: #75624a;
+
+}
+
+
+.validity strong {
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #75624a;
+
+}
+
+
+.validity span {
+
+    margin-top: 5px;
+
+    font-family: Georgia, serif;
+
+    font-size: 12px;
+
+}
+
+
+/* Official seal */
+
+.seal {
+
+    width: 90px;
+
+    height: 90px;
+
+    border-radius: 50%;
+
+    border: 3px solid #b38a3c;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transform: rotate(-8deg);
+
+}
+
+
+.seal-inner {
+
+    width: 70px;
+
+    height: 70px;
+
+    border-radius: 50%;
+
+    border: 1px solid #b38a3c;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    font-size: 9px;
+
+    line-height: 1.4;
+
+    letter-spacing: 1px;
+
+    color: #8c682e;
+
+}
+
+
+/* Footer */
+
+.certificate-footer {
+
+    margin-top: 25px;
+
+    font-size: 9px;
+
+    font-style: italic;
+
+    color: #8a795f;
+
+}
+
+
+/* Claim button */
+
+.claim-btn {
+
+    margin-top: 30px;
+
+    padding: 16px 30px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: #d8b56a;
+
+    color: #17120c;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    box-shadow: 0 8px 25px rgba(216,181,106,0.2);
+
+}
+
+
+.claim-btn:hover {
+
+    transform: translateY(-4px) scale(1.03);
+
+}
+
+
+/* Back button */
+
+.back-btn {
+
+    display: block;
+
+    margin: 18px auto 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #777b91;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+}
+
+
+/* Mobile certificate */
+
+@media (max-width: 600px) {
+
+    .certificate-page {
+
+        padding: 25px 10px;
+
+    }
+
+
+    .certificate-content {
+
+        padding: 35px 18px;
+
+        min-height: auto;
+
+    }
+
+
+    .certificate-top {
+
+        font-size: 8px;
+
+        letter-spacing: 2px;
+
+    }
+
+
+    .certificate-content h1 {
+
+        letter-spacing: 2px;
+
+    }
+
+
+    .certificate-content h2 {
+
+        letter-spacing: 3px;
+
+    }
+
+
+    .certificate-text {
+
+        font-size: 12px;
+
+    }
+
+
+    .achievements div {
+
+        padding: 6px 0;
+
+        gap: 8px;
+
+    }
+
+
+    .achievements span {
+
+        font-size: 11px;
+
+    }
+
+
+    .certificate-bottom {
+
+        margin-top: 25px;
+
+    }
+
+
+    .seal {
+
+        width: 70px;
+
+        height: 70px;
+
+    }
+
+
+    .seal-inner {
+
+        width: 54px;
+
+        height: 54px;
+
+        font-size: 7px;
+
+    }
+
+
+    .signature,
+    .validity {
+
+        width: 100px;
+
+    }
+
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti {
+
+    position: fixed;
+
+    top: -30px;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    animation: confettiFall 3s ease-in forwards;
+
+}
+
+
+@keyframes confettiFall {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+/* =========================
+   MEMORIES PAGE
+========================= */
+
+.memories-page {
+
+    min-height: 100vh;
+
+    padding: 80px 20px 100px;
+
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.memories-intro {
+
+    max-width: 700px;
+
+    margin: 0 auto 80px;
+
+    text-align: center;
+
+    animation: fadeUp 1s ease;
+
+}
+
+
+.memories-intro h1 {
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(55px, 10vw, 90px);
+
+    margin-bottom: 20px;
+
+}
+
+
+.memories-intro > p:not(.small-heading) {
+
+    color: #bfc1cd;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+}
+
+
+.distance-mini {
+
+    display: inline-block;
+
+    margin-top: 25px;
+
+    padding: 10px 20px;
+
+    border: 1px solid rgba(216,181,106,0.35);
+
+    border-radius: 30px;
+
+    color: #d8b56a;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =========================
+   MEMORY CARDS
+========================= */
+
+.memory-scroll {
+
+    max-width: 1000px;
+
+    margin: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 100px;
+
+}
+
+
+.memory-card {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 55px;
+
+    align-items: center;
+
+    animation: fadeUp 1s ease;
+
+}
+
+
+.memory-card.reverse {
+
+    direction: rtl;
+
+}
+
+
+.memory-card.reverse > * {
+
+    direction: ltr;
+
+}
+
+
+/* Number */
+
+.memory-number {
+
+    position: absolute;
+
+    top: -30px;
+
+    left: -15px;
+
+    font-family: Georgia, serif;
+
+    font-size: 70px;
+
+    font-weight: bold;
+
+    color: rgba(216,181,106,0.08);
+
+    z-index: -1;
+
+}
+
+
+.memory-card.reverse .memory-number {
+
+    left: auto;
+
+    right: -15px;
+
+}
+
+
+/* =========================
+   PHOTO
+========================= */
+
+.photo-wrapper {
+
+    padding: 10px;
+
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    border-radius: 4px;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.35);
+
+    transform: rotate(-2deg);
+
+    transition: 0.5s ease;
+
+}
+
+
+.memory-card:nth-child(even) .photo-wrapper {
+
+    transform: rotate(2deg);
+
+}
+
+
+.photo-wrapper:hover {
+
+    transform:
+        rotate(0deg)
+        scale(1.03);
+
+}
+
+
+.photo-wrapper img {
+
+    width: 100%;
+
+    height: 480px;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+
+/* =========================
+   MEMORY TEXT
+========================= */
+
+.memory-text span {
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: #d8b56a;
+
+}
+
+
+.memory-text h2 {
+
+    margin-top: 15px;
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(38px, 5vw, 58px);
+
+    font-weight: 500;
+
+    line-height: 1.1;
+
+}
+
+
+.memory-text p {
+
+    margin-top: 18px;
+
+    max-width: 430px;
+
+    color: #aeb1c2;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+}
+
+
+/* =========================
+   FINAL MESSAGE
+========================= */
+
+.memory-ending {
+
+    max-width: 750px;
+
+    margin: 150px auto 0;
+
+    text-align: center;
+
+    padding: 80px 25px;
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+
+    animation: fadeUp 1s ease;
+
+}
+
+
+.heart-pulse {
+
+    font-size: 50px;
+
+    margin-bottom: 25px;
+
+    animation: heartPulse 2s ease-in-out infinite;
+
+}
+
+
+@keyframes heartPulse {
+
+    0%, 100% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.15);
+
+    }
+
+}
+
+
+.memory-ending h1 {
+
+    margin-top: 20px;
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(42px, 7vw, 65px);
+
+    font-weight: 500;
+
+}
+
+
+.memory-ending h1 span {
+
+    color: #d8b56a;
+
+}
+
+
+.memory-ending h2 {
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(45px, 8vw, 75px);
+
+    color: #d8b56a;
+
+    font-weight: 500;
+
+}
+
+
+.memory-ending > p:not(.small-heading):not(.signature-message) {
+
+    max-width: 550px;
+
+    margin: 25px auto 0;
+
+    color: #bfc1cd;
+
+    line-height: 1.9;
+
+    font-size: 15px;
+
+}
+
+
+.signature-message {
+
+    margin-top: 35px;
+
+    font-family: "Caveat", cursive;
+
+    font-size: 30px;
+
+    color: white;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .memories-page {
+
+        padding: 60px 18px 80px;
+
+    }
+
+
+    .memories-intro {
+
+        margin-bottom: 60px;
+
+    }
+
+
+    .memory-scroll {
+
+        gap: 75px;
+
+    }
+
+
+    .memory-card,
+    .memory-card.reverse {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 25px;
+
+        direction: ltr;
+
+    }
+
+
+    .memory-number {
+
+        top: -25px;
+
+        left: 0;
+
+        font-size: 55px;
+
+    }
+
+
+    .memory-card.reverse .memory-number {
+
+        left: 0;
+
+        right: auto;
+
+    }
+
+
+    .photo-wrapper {
+
+        width: 100%;
+
+    }
+
+
+    .photo-wrapper img {
+
+        height: 500px;
+
+    }
+
+
+    .memory-text {
+
+        text-align: center;
+
+    }
+
+
+    .memory-text p {
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+
+    .memory-ending {
+
+        margin-top: 100px;
+
+        padding: 60px 15px;
+
+    }
+
+}
+
+
+/* =========================
+   GIFT 4 - EMOTIONAL MESSAGE
+========================= */
+
+.emotional-page {
+
+    min-height: 100vh;
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 90px 20px;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(216,181,106,0.08),
+            transparent 40%
+        );
+
+}
+
+
+.emotional-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 760px;
+
+    margin: auto;
+
+    text-align: center;
+
+    animation: emotionalAppear 1s ease;
+
+}
+
+
+.heart-animation {
+
+    font-size: 50px;
+
+    margin: 25px 0;
+
+    animation: heartPulse 2.5s infinite;
+
+}
+
+
+.emotional-content > h1 {
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(65px, 10vw, 100px);
+
+    font-weight: 500;
+
+    margin: 10px 0;
+
+    color: #f2f2f5;
+
+}
+
+
+.emotional-intro {
+
+    color: #aeb1c2;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 70px;
+
+}
+
+
+/* LETTER */
+
+.letter {
+
+    position: relative;
+
+    max-width: 680px;
+
+    margin: auto;
+
+    padding: 50px 35px;
+
+    text-align: left;
+
+    border-left: 1px solid rgba(216,181,106,0.3);
+
+    border-right: 1px solid rgba(216,181,106,0.3);
+
+}
+
+
+.letter p {
+
+    color: #c6c8d2;
+
+    font-size: 16px;
+
+    line-height: 2;
+
+    margin: 0 0 32px;
+
+}
+
+
+.letter p:first-child {
+
+    color: #ffffff;
+
+    font-family: "Caveat", cursive;
+
+    font-size: 32px;
+
+}
+
+
+/* HIGHLIGHT */
+
+.highlight-message {
+
+    margin: 55px 0;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(216,181,106,0.2);
+
+    border-bottom: 1px solid rgba(216,181,106,0.2);
+
+}
+
+
+.highlight-message span {
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(38px, 6vw, 55px);
+
+    line-height: 1.2;
+
+    color: #d8b56a;
+
+}
+
+
+/* SIGNATURE */
+
+.signature-message {
+
+    margin-top: 60px;
+
+    text-align: right;
+
+    padding-right: 20px;
+
+}
+
+
+.signature-message p {
+
+    margin-bottom: 5px;
+
+    font-family: "Caveat", cursive;
+
+    font-size: 40px;
+
+    color: #f2f2f5;
+
+}
+
+
+.signature-message span {
+
+    font-family: "Caveat", cursive;
+
+    font-size: 28px;
+
+    color: #d8b56a;
+
+}
+
+
+/* BACKGROUND GLOW */
+
+.emotional-glow {
+
+    position: absolute;
+
+    width: 450px;
+
+    height: 450px;
+
+    left: 50%;
+
+    top: 30%;
+
+    transform: translate(-50%, -50%);
+
+    background: rgba(216,181,106,0.05);
+
+    filter: blur(100px);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+
+/* NEXT BUTTON */
+
+.emotional-next {
+
+    margin-top: 80px;
+
+}
+
+
+@keyframes emotionalAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .emotional-page {
+
+        padding: 65px 16px;
+
+    }
+
+
+    .emotional-intro {
+
+        margin-bottom: 45px;
+
+    }
+
+
+    .letter {
+
+        padding: 35px 20px;
+
+        border-left: none;
+
+        border-right: none;
+
+    }
+
+
+    .letter p {
+
+        font-size: 15px;
+
+        line-height: 1.9;
+
+        margin-bottom: 28px;
+
+    }
+
+
+    .letter p:first-child {
+
+        font-size: 28px;
+
+    }
+
+
+    .highlight-message {
+
+        margin: 40px 0;
+
+        padding: 30px 10px;
+
+    }
+
+
+    .signature-message {
+
+        padding-right: 0;
+
+    }
+
+}
+
+/* =========================
+   GIFT 5 - FINAL SURPRISE
+========================= */
+
+.final-surprise-page {
+    min-height: 100vh;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.final-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 105, 180, 0.18),
+        transparent 70%
+    );
+    filter: blur(20px);
+    animation: finalGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes finalGlow {
+
+    from {
+        transform: scale(0.9);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+}
+
+.final-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    width: 100%;
+}
+
+.final-envelope {
+    font-size: 80px;
+    margin: 25px 0;
+    animation: envelopeFloat 3s ease-in-out infinite;
+}
+
+@keyframes envelopeFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+
+}
+
+.final-content h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    margin-bottom: 15px;
+}
+
+.final-intro {
+    font-size: 1.3rem;
+    opacity: 0.8;
+    margin-bottom: 40px;
+}
+
+.final-message {
+    padding: 40px;
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    line-height: 1.9;
+    font-size: 1.05rem;
+}
+
+.final-message p {
+    margin-bottom: 25px;
+}
+
+.final-highlight {
+    margin: 35px 0;
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: 3rem;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.final-highlight span {
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.final-message h2 {
+    margin: 12px 0;
+    font-size: 1.6rem;
+}
+
+.final-signature {
+    margin-top: 45px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1.1rem;
+}
+
+.final-signature strong {
+    font-size: 1.5rem;
+}
+
+.final-back-btn {
+    margin-top: 35px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .final-surprise-page {
+        padding: 60px 15px;
+    }
+
+    .final-message {
+        padding: 25px 20px;
+        font-size: 0.98rem;
+    }
+
+    .final-envelope {
+        font-size: 65px;
+    }
+
+    .final-highlight {
+        padding: 22px 15px;
+    }
+
+}
+
+/* =========================
+   FINAL ENDING
+========================= */
+
+.final-ending-page {
+    min-height: 100vh;
+    padding: 70px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.ending-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ending-stars::before,
+.ending-stars::after {
+    content: "✦   ✧   ✦   ·   ✧   ·   ✦   ✧";
+    position: absolute;
+    width: 100%;
+    font-size: 25px;
+    letter-spacing: 35px;
+    opacity: 0.25;
+    animation: starsFloat 8s linear infinite;
+}
+
+.ending-stars::before {
+    top: 15%;
+}
+
+.ending-stars::after {
+    top: 75%;
+    animation-delay: -4s;
+}
+
+@keyframes starsFloat {
+
+    0% {
+        transform: translateX(-30px);
+    }
+
+    50% {
+        transform: translateX(30px);
+    }
+
+    100% {
+        transform: translateX(-30px);
+    }
+
+}
+
+.final-ending-content {
+    max-width: 750px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.ending-heart {
+    font-size: 75px;
+    margin-bottom: 20px;
+    animation: endingHeart 2s ease-in-out infinite;
+}
+
+@keyframes endingHeart {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+}
+
+.final-ending-content h1 {
+    font-size: clamp(2.3rem, 6vw, 4.5rem);
+    margin: 20px 0;
+}
+
+.ending-main-text {
+    font-size: 1.4rem;
+    margin: 25px 0;
+}
+
+.ending-text {
+    max-width: 600px;
+    margin: 18px auto;
+    line-height: 1.8;
+    opacity: 0.8;
+    font-size: 1.05rem;
+}
+
+.ending-divider {
+    margin: 40px 0;
+    font-size: 25px;
+    opacity: 0.6;
+}
+
+.final-ending-content h2 {
+    margin: 12px 0;
+    font-size: 1.45rem;
+}
+
+.ending-distance {
+    margin: 45px auto 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    opacity: 0.7;
+}
+
+.ending-distance span {
+    font-size: 1.5rem;
+}
+
+.ending-final-line {
+    font-size: 1.2rem;
+    margin: 25px 0 40px;
+}
+
+.ending-signature {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 40px;
+}
+
+.ending-signature span {
+    opacity: 0.7;
+}
+
+.ending-signature strong {
+    font-size: 1.5rem;
+}
+
+.restart-btn {
+    padding: 14px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.restart-btn:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 600px) {
+
+    .final-ending-page {
+        padding: 60px 18px;
+    }
+
+    .ending-heart {
+        font-size: 60px;
+    }
+
+    .ending-main-text {
+        font-size: 1.2rem;
+    }
+
+    .ending-text {
+        font-size: 0.98rem;
+    }
+
+    .ending-distance {
+        gap: 10px;
+        letter-spacing: 2px;
+        font-size: 0.72rem;
+    }
+
+}
+/* =========================================================
+   🌌 DREAMY PREMIUM SURPRISE WEBSITE
+   ========================================================= */
+
+/* ---------- MAIN BACKGROUND ---------- */
+
+body {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255, 70, 150, 0.18),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(105, 70, 255, 0.18),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(255, 150, 80, 0.10),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #05040a,
+            #0c0715,
+            #080612,
+            #100716
+        );
+
+    background-attachment: fixed;
+}
+
+
+/* ---------- ANIMATED LIGHT ORBS ---------- */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    filter: blur(80px);
+}
+
+body::before {
+    width: 420px;
+    height: 420px;
+    left: -160px;
+    top: 15%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 50, 150, 0.20),
+            transparent 70%
+        );
+    animation: orbOne 12s ease-in-out infinite alternate;
+}
+
+body::after {
+    width: 450px;
+    height: 450px;
+    right: -170px;
+    bottom: 5%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(120, 70, 255, 0.20),
+            transparent 70%
+        );
+    animation: orbTwo 14s ease-in-out infinite alternate;
+}
+
+
+@keyframes orbOne {
+
+    0% {
+        transform: translate(0, 0) scale(0.8);
+    }
+
+    50% {
+        transform: translate(180px, 100px) scale(1.2);
+    }
+
+    100% {
+        transform: translate(50px, 350px) scale(0.9);
+    }
+
+}
+
+
+@keyframes orbTwo {
+
+    0% {
+        transform: translate(0, 0) scale(0.9);
+    }
+
+    50% {
+        transform: translate(-160px, -150px) scale(1.25);
+    }
+
+    100% {
+        transform: translate(-50px, -300px) scale(0.85);
+    }
+
+}
+
+
+/* =========================================================
+   💗 FLOATING HEARTS
+   ========================================================= */
+
+.gift-room::after,
+.emotional-page::after,
+.final-surprise-page::after,
+.final-ending-page::after {
+
+    content: "♡  ♥  ♡  ♥  ♡  ♥  ♡";
+
+    position: fixed;
+
+    right: 5%;
+    bottom: 5%;
+
+    width: 260px;
+    height: 260px;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    font-size: 20px;
+    line-height: 70px;
+
+    opacity: 0.15;
+
+    animation: heartDrift 10s ease-in-out infinite;
+}
+
+
+@keyframes heartDrift {
+
+    0%,
+    100% {
+        transform:
+            translateY(20px)
+            rotate(-3deg);
+    }
+
+    50% {
+        transform:
+            translateY(-30px)
+            rotate(3deg);
+    }
+
+}
+
+/* =========================================================
+   🎁 GIFT ROOM
+   ========================================================= */
+
+.gift-room {
+    position: relative;
+    z-index: 1;
+}
+
+
+.gift-header {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Heading glow */
+
+.gift-header h1 {
+    text-shadow:
+        0 0 15px rgba(255, 100, 180, 0.25),
+        0 0 35px rgba(140, 80, 255, 0.12);
+}
+
+
+/* =========================================================
+   🪩 GLASS GIFT CARDS
+   ========================================================= */
+
+.gift-card {
+    position: relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.08),
+            rgba(255, 255, 255, 0.025)
+        );
+
+    border:
+        1px solid rgba(255, 255, 255, 0.13);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.35);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.45s cubic-bezier(.2,.8,.2,1),
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
+}
+
+
+/* Card glow */
+
+.gift-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    top: -100px;
+    right: -80px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 100, 190, 0.20),
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    pointer-events: none;
+}
+
+
+/* Shine */
+
+.gift-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 70px;
+    height: 150%;
+
+    top: -25%;
+    left: -100px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.13),
+            transparent
+        );
+
+    transform: rotate(25deg);
+
+    transition:
+        left 0.8s ease;
+
+    pointer-events: none;
+}
+
+
+.gift-card:hover::before {
+    left: 130%;
+}
+
+
+.gift-card:hover {
+    transform:
+        translateY(-14px)
+        scale(1.025);
+
+    border-color:
+        rgba(255, 150, 210, 0.35);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45),
+        0 0 35px rgba(255, 80, 170, 0.12);
+}
+
+
+/* =========================================================
+   🎁 FLOATING GIFT EMOJIS
+   ========================================================= */
+
+.gift-emoji {
+    display: inline-block;
+
+    filter:
+        drop-shadow(
+            0 8px 18px
+            rgba(255, 100, 180, 0.20)
+        );
+
+    animation:
+        floatingGift 3s ease-in-out infinite;
+}
+
+
+.gift-card:nth-child(2)
+.gift-emoji {
+    animation-delay: .5s;
+}
+
+
+.gift-card:nth-child(3)
+.gift-emoji {
+    animation-delay: 1s;
+}
+
+
+.gift-card:nth-child(4)
+.gift-emoji {
+    animation-delay: 1.5s;
+}
+
+
+@keyframes floatingGift {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(-3deg);
+    }
+
+    50% {
+        transform:
+            translateY(-12px)
+            rotate(3deg);
+    }
+
+}
+
+
+/* =========================================================
+   ✨ BUTTONS
+   ========================================================= */
+
+.next-btn,
+.claim-btn,
+.back-btn,
+.restart-btn,
+.gift-card button {
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.next-btn::before,
+.claim-btn::before,
+.restart-btn::before,
+.gift-card button::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.20),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition:
+        left .7s ease;
+}
+
+
+.next-btn:hover::before,
+.claim-btn:hover::before,
+.restart-btn:hover::before,
+.gift-card button:hover::before {
+
+    left: 140%;
+}
+
+
+.next-btn:hover,
+.claim-btn:hover,
+.restart-btn:hover,
+.gift-card button:hover {
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 12px 35px
+        rgba(255, 80, 170, 0.20);
+}
+
+
+/* =========================================================
+   💌 EMOTIONAL PAGE
+   ========================================================= */
+
+.emotional-page {
+    position: relative;
+    z-index: 1;
+}
+
+
+.emotional-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Letter becomes glass */
+
+.letter {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:
+        blur(20px);
+
+    -webkit-backdrop-filter:
+        blur(20px);
+
+    box-shadow:
+        0 25px 80px
+        rgba(0,0,0,.35);
+}
+
+
+/* Animated heart */
+
+.heart-animation {
+
+    filter:
+        drop-shadow(
+            0 0 25px
+            rgba(255, 70, 150, .45)
+        );
+
+    animation:
+        heartBeat 2s ease-in-out infinite;
+}
+
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.08);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   📸 MEMORY CARDS
+   ========================================================= */
+
+.memory-card {
+
+    transition:
+        transform .5s ease,
+        box-shadow .5s ease;
+
+    position: relative;
+}
+
+
+.memory-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,.35);
+}
+
+
+.photo-wrapper {
+
+    overflow: hidden;
+}
+
+
+.photo-wrapper img {
+
+    transition:
+        transform 0.8s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+
+.memory-card:hover
+.photo-wrapper img {
+
+    transform:
+        scale(1.06);
+}
+
+
+/* =========================================================
+   🏆 CERTIFICATE
+   ========================================================= */
+
+.certificate {
+
+    position: relative;
+
+    box-shadow:
+        0 30px 90px
+        rgba(0,0,0,.45),
+        0 0 50px
+        rgba(255,180,80,.08);
+
+    transition:
+        transform .5s ease;
+}
+
+
+.certificate:hover {
+
+    transform:
+        translateY(-5px)
+        rotate(.3deg);
+}
+
+
+/* =========================================================
+   💌 GIFT 5
+   ========================================================= */
+
+.final-surprise-page {
+    position: relative;
+    z-index: 1;
+}
+
+
+.final-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+.final-envelope {
+
+    filter:
+        drop-shadow(
+            0 0 30px
+            rgba(255,100,190,.35)
+        );
+
+    animation:
+        envelopeMagic 3s
+        ease-in-out
+        infinite;
+}
+
+
+@keyframes envelopeMagic {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(-3deg)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translateY(-15px)
+            rotate(3deg)
+            scale(1.06);
+    }
+
+}
+
+
+/* =========================================================
+   ❤️ FINAL ENDING
+   ========================================================= */
+
+.final-ending-page {
+    position: relative;
+    z-index: 1;
+}
+
+
+.final-ending-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+.ending-heart {
+
+    filter:
+        drop-shadow(
+            0 0 35px
+            rgba(255,60,150,.45)
+        );
+
+    animation:
+        finalHeart 2.2s
+        ease-in-out
+        infinite;
+}
+
+
+@keyframes finalHeart {
+
+    0%,
+    100% {
+        transform:
+            scale(1)
+            rotate(-3deg);
+    }
+
+    50% {
+        transform:
+            scale(1.15)
+            rotate(3deg);
+    }
+
+}
+
+
+/* =========================================================
+   🌟 SMALL SCREEN
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    body::before {
+        width: 280px;
+        height: 280px;
+    }
+
+    body::after {
+        width: 300px;
+        height: 300px;
+    }
+
+    .gift-card:hover {
+        transform:
+            translateY(-5px)
+            scale(1.01);
+    }
+
+    .gift-room::before,
+    .emotional-page::before,
+    .final-surprise-page::before,
+    .final-ending-page::before {
+
+        font-size: 14px;
+        line-height: 55px;
+        letter-spacing: 8px;
+    }
+
+}
